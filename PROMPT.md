@@ -47,7 +47,7 @@ STEP 1 - Audit the template and take a baseline commit
   2. Check tools: flutter --version, git --version, python --version, adb devices,
      and whether OpenCode is configured. Report a PASS / MISSING table.
   3. Check the agent wiring exists:
-       setup/.agents/skills/commit-progression-changelog-builder/SKILL.md
+       .agents/skills/commit-progression-changelog-builder/SKILL.md
        setup/AGENTS.md   setup/COMMIT_COMMAND.md   opencode.json
        setup/keylogger/Windows/logs/.gitkeep
   4. Check git: branch, remote origin, staged files, uncommitted changes.

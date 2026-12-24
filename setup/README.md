@@ -22,7 +22,7 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 
 ## The commit agent
 
-`setup/.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
+`.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
 `scripts/update_changelog.py`. Workflow per commit:
 
 1. You stage files and the agent asks for a commit message.
@@ -55,7 +55,7 @@ nested skill up with a single `opencode.json` at the project root:
 Helper script (run from the repository root):
 
 ```powershell
-python setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
+python .agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
   --changelog CHANGELOG.md --from-git `
   --keylog-dir setup/keylogger/Windows/logs `
   --summary "<3-4 line summary>" `
