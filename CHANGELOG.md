@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5a52d82] - 2026-12-25 21:34:13 IST
+
+- **Progression**: `9767ac5` --> `5a52d82`
+- **Old Commit Hash**: `9767ac5`
+- **New Commit Hash**: `5a52d82`
+- **Timestamp (IST)**: `2026-12-25 21:34:13 IST`
+- **Commit Message**: `Reusable components`
+
+### Progression Summary
+Added a custom editorial-teal and alabaster/obsidian-pine color palette in `app_colors.dart` for both light and dark modes.
+Defined an offline-safe typographic scale in `app_typography.dart` and full Material 3 component overrides in `app_theme.dart`.
+Added `ThemeController` in `theme_controller.dart` and wired it into `app.dart` for live theme switching.
+Updated `settings_view.dart` with a System / Light / Dark segmented theme selector and consistent rounded icons.
+
+### Keylogger Report
+The newest keylogger file is `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-25` session, so the 2026-12-25 theme edits and commit were performed without an active keylogger session.
+All 7 modified/new theme files were verified with `flutter analyze` (0 errors) and `flutter test` (1/1 passed) prior to committing.
+
+---
+
 ## [2286752] - 2026-12-24 12:44:58 IST
 
 - **Progression**: `0bc95d4` --> `2286752`
