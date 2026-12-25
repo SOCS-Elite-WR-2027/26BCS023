@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [23b94c0] - 2026-12-25 21:50:26 IST
+
+- **Progression**: `f2ae3bf` --> `1f028ca` --> `23b94c0`
+- **Old Commit Hash**: `f2ae3bf`
+- **New Commit Hash**: `23b94c0`
+- **Timestamp (IST)**: `2026-12-25 21:50:26 IST`
+- **Commit Message**: `Home Screen`
+
+### Progression Summary
+Redesigned `dashboard_view.dart` into a modern Home screen with DocuSimplify branding, an Offline chip, and a welcome hero card.
+Added a full-width Upload Document CTA, a Recent Documents section with sample `DocumentItem` cards, and a "View all" link.
+Added a 3-step "How it works" instructions card explaining Upload, Simplify, and Offline Review.
+Updated `test/widget_test.dart` to verify all new Home screen sections (`flutter analyze` 0 errors, `flutter test` passed).
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-25` session, so the Home screen updates and commit ran without an active keylogger session.
+Both staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [f2ae3bf] - 2026-12-25 21:41:49 IST
 
 - **Progression**: `5a52d82` --> `7b5b6c2` --> `f2ae3bf`
