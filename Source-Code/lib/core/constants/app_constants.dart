@@ -8,5 +8,6 @@ class AppConstants {
   static const double paddingSm = 8.0;
   static const double paddingMd = 16.0;
   static const double paddingLg = 24.0;
-  static const double borderRadius = 16.0;
+  static const double borderRadiusSm = 14.0;
+  static const double borderRadius = 20.0;
 }
