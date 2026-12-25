@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c3bc6b4] - 2026-12-25 22:02:34 IST
+
+- **Progression**: `23b94c0` --> `aae40ad` --> `c3bc6b4`
+- **Old Commit Hash**: `23b94c0`
+- **New Commit Hash**: `c3bc6b4`
+- **Timestamp (IST)**: `2026-12-25 22:02:34 IST`
+- **Commit Message**: `Onboarding`
+
+### Progression Summary
+Created `onboarding_screen.dart` with a 3-step `PageView` explaining Upload, Simplify, and Understand.
+Added a top-right Skip button, animated step indicator dots, and Next / Get Started actions.
+Wired `OnboardingScreen` into `app.dart` as the initial route before transitioning to `HomeScreen`.
+Updated `test/widget_test.dart` to verify all 3 onboarding steps and Get Started (`flutter analyze` 0 errors, `flutter test` passed).
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-25` session, so the onboarding implementation and commit ran without an active keylogger session.
+All 3 staged files were verified with `flutter analyze` and `flutter test` before committing.
+
+---
+
 ## [23b94c0] - 2026-12-25 21:50:26 IST
 
 - **Progression**: `f2ae3bf` --> `1f028ca` --> `23b94c0`
