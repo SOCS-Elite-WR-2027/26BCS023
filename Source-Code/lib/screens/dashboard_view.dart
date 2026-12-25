@@ -5,7 +5,12 @@ import '../widgets/app_card.dart';
 import '../widgets/primary_button.dart';
 
 class DashboardView extends StatelessWidget {
-  const DashboardView({super.key});
+  const DashboardView({
+    super.key,
+    this.onNavigateToTab,
+  });
+
+  final ValueChanged<int>? onNavigateToTab;
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +38,8 @@ class DashboardView extends StatelessWidget {
               const SizedBox(height: AppConstants.paddingMd),
               PrimaryButton(
                 label: 'Simplify a Document',
-                icon: Icons.auto_awesome,
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Document simplification flow coming soon.'),
-                    ),
-                  );
-                },
+                icon: Icons.auto_awesome_rounded,
+                onPressed: () => onNavigateToTab?.call(1),
               ),
             ],
           ),
@@ -57,13 +56,13 @@ class DashboardView extends StatelessWidget {
           children: [
             Expanded(
               child: AppCard(
-                onTap: () {},
+                onTap: () => onNavigateToTab?.call(1),
                 child: Column(
                   children: [
-                    Icon(Icons.document_scanner_outlined,
-                        color: theme.colorScheme.primary, size: 32),
+                    Icon(Icons.upload_file_rounded,
+                        color: theme.colorScheme.primary, size: 30),
                     const SizedBox(height: AppConstants.paddingSm),
-                    const Text('Scan'),
+                    const Text('Upload'),
                   ],
                 ),
               ),
@@ -71,13 +70,13 @@ class DashboardView extends StatelessWidget {
             const SizedBox(width: AppConstants.paddingSm),
             Expanded(
               child: AppCard(
-                onTap: () {},
+                onTap: () => onNavigateToTab?.call(2),
                 child: Column(
                   children: [
-                    Icon(Icons.upload_file_outlined,
-                        color: theme.colorScheme.primary, size: 32),
+                    Icon(Icons.folder_copy_rounded,
+                        color: theme.colorScheme.primary, size: 30),
                     const SizedBox(height: AppConstants.paddingSm),
-                    const Text('Import'),
+                    const Text('Documents'),
                   ],
                 ),
               ),
@@ -85,13 +84,13 @@ class DashboardView extends StatelessWidget {
             const SizedBox(width: AppConstants.paddingSm),
             Expanded(
               child: AppCard(
-                onTap: () {},
+                onTap: () => onNavigateToTab?.call(3),
                 child: Column(
                   children: [
-                    Icon(Icons.summarize_outlined,
-                        color: theme.colorScheme.primary, size: 32),
+                    Icon(Icons.summarize_rounded,
+                        color: theme.colorScheme.primary, size: 30),
                     const SizedBox(height: AppConstants.paddingSm),
-                    const Text('Summary'),
+                    const Text('Results'),
                   ],
                 ),
               ),
