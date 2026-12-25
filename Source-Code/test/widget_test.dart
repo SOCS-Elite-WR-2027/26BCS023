@@ -3,15 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('DocuSimplify renders 5 tabs and supports back navigation',
+  testWidgets('DocuSimplify renders modern home, 5 tabs, and back navigation',
       (tester) async {
     await tester.pumpWidget(const DocuSimplifyApp());
 
-    expect(find.text('DocuSimplify'), findsOneWidget);
+    expect(find.text('DocuSimplify'), findsAtLeastNWidgets(1));
+    expect(find.text('Welcome back! Ready to simplify a document?'), findsOneWidget);
+    expect(find.text('Upload Document'), findsOneWidget);
+    expect(find.text('Recent Documents'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('How it works'), 200);
+    expect(find.text('How it works'), findsOneWidget);
+
+    // Verify 5 navigation destinations
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Upload'), findsNWidgets(2)); // Quick action + nav item
+    expect(find.text('Upload'), findsOneWidget);
     expect(find.text('My Documents'), findsOneWidget);
-    expect(find.text('Results'), findsNWidgets(2)); // Quick action + nav item
+    expect(find.text('Results'), findsOneWidget);
     expect(find.text('Settings'), findsOneWidget);
 
     // Navigate to Settings tab
@@ -23,7 +30,6 @@ void main() {
     expect(find.byType(BackButton), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to DocuSimplify'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
   });
 }
