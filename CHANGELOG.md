@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [eb0bc57] - 2026-12-27 14:36:27 IST
+
+- **Progression**: `ae782ee` --> `3bfc7ac` --> `eb0bc57`
+- **Old Commit Hash**: `ae782ee`
+- **New Commit Hash**: `eb0bc57`
+- **Timestamp (IST)**: `2026-12-27 14:36:27 IST`
+- **Commit Message**: `PDF Extraction`
+
+### Progression Summary
+Added `syncfusion_flutter_pdf` to `pubspec.yaml` for offline multi-page PDF parsing and text extraction.
+Created `pdf_text_extractor_service.dart` to extract text page-by-page with `--- Page N ---` markers.
+Added friendly error handling for empty, corrupted/unreadable, password-protected, and image-only PDFs.
+Added unit tests in `test/pdf_extractor_test.dart` (`flutter analyze` 0 errors, `flutter test` 4/4 passed).
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-27` session, so the PDF extraction service and commit ran without an active keylogger session.
+All 4 staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [ae782ee] - 2026-12-27 14:32:31 IST
 
 - **Progression**: `49e4fb6` --> `3c35efe` --> `ae782ee`
