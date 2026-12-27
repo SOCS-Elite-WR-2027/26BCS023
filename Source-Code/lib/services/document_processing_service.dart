@@ -135,7 +135,7 @@ class DocumentProcessingService {
         : _buildSummary(extractedText);
     final importantInfo = _extractImportantInfo(extractedText);
     final deadlines = _extractDeadlines(extractedText);
-    final requiredActions = _extractActions(extractedText);
+    final requiredActions = extractRequiredActions(extractedText);
 
     return ProcessedDocumentResult.success(
       fileName: fileName,
@@ -170,15 +170,18 @@ class DocumentProcessingService {
     return list.isEmpty ? const ['No explicit deadlines detected.'] : list;
   }
 
-  static List<String> _extractActions(String text) {
+  /// Extracts explicit requirement sentences as checklist items without
+  /// inventing instructions. Returns an empty list if none are present.
+  static List<String> extractRequiredActions(String text) {
     final matches = RegExp(
-      r'[^.!?]*\b(must|should|required|submit|sign|pay|verify|complete|review)\b[^.!?]*[.!?]?',
+      r'[^.!?\n]*\b(must|should|required|need to|submit|sign|pay|verify|complete|review|attach|send|provide)\b[^.!?\n]*[.!?]?',
       caseSensitive: false,
     ).allMatches(text);
-    final list = matches.map((m) => m.group(0)!.trim()).take(3).toList();
-    return list.isEmpty
-        ? const ['Review the summary and save for offline reference.']
-        : list;
+    return matches
+        .map((m) => m.group(0)!.replaceAll(RegExp(r'\s+'), ' ').trim())
+        .where((s) => s.isNotEmpty)
+        .take(5)
+        .toList();
   }
 
   static String _buildSummary(String text) {

@@ -119,11 +119,7 @@ class _ResultCard extends StatelessWidget {
               items: item.deadlines,
             ),
             const Divider(height: 20),
-            _ResultSection(
-              icon: Icons.checklist_rounded,
-              title: 'Required Actions',
-              items: item.requiredActions,
-            ),
+            _ActionChecklistSection(actions: item.requiredActions),
           ],
         ],
       ),
@@ -168,6 +164,75 @@ class _ResultSection extends StatelessWidget {
             child: Text('• $line', style: theme.textTheme.bodyMedium),
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _ActionChecklistSection extends StatefulWidget {
+  const _ActionChecklistSection({required this.actions});
+
+  final List<String> actions;
+
+  @override
+  State<_ActionChecklistSection> createState() =>
+      _ActionChecklistSectionState();
+}
+
+class _ActionChecklistSectionState extends State<_ActionChecklistSection> {
+  final Set<int> _completed = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.checklist_rounded, size: 18, color: colors.primary),
+            const SizedBox(width: 8),
+            Text(
+              'What Should I Do Next?',
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colors.onSurface,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        if (widget.actions.isEmpty)
+          Text(
+            'No specific action items were found in this document.',
+            style: theme.textTheme.bodyMedium,
+          )
+        else
+          ...List.generate(widget.actions.length, (index) {
+            final checked = _completed.contains(index);
+            return CheckboxListTile(
+              value: checked,
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              title: Text(
+                widget.actions[index],
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  decoration: checked ? TextDecoration.lineThrough : null,
+                ),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  if (value == true) {
+                    _completed.add(index);
+                  } else {
+                    _completed.remove(index);
+                  }
+                });
+              },
+            );
+          }),
       ],
     );
   }
