@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [71a6530] - 2026-12-27 15:07:23 IST
+
+- **Progression**: `f2c5b41` --> `8e6ff93` --> `71a6530`
+- **Old Commit Hash**: `f2c5b41`
+- **New Commit Hash**: `71a6530`
+- **Timestamp (IST)**: `2026-12-27 15:07:23 IST`
+- **Commit Message**: `Next-step guidance`
+
+### Progression Summary
+Updated `document_processing_service.dart` with `extractRequiredActions` to extract only explicit requirement sentences without inventing instructions.
+Added an interactive "What Should I Do Next?" checklist (`CheckboxListTile` items with completion strikethrough) in `results_view.dart`.
+Displayed an honest empty-checklist message when no action items are present in the document.
+Added unit tests in `test/action_checklist_test.dart` (`flutter analyze` 0 errors, `flutter test` 15/15 passed).
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-27` session, so the next-step checklist feature and commit ran without an active keylogger session.
+All 3 staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [f2c5b41] - 2026-12-27 15:03:47 IST
 
 - **Progression**: `9829cee` --> `6c4f7f5` --> `f2c5b41`
