@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9829cee] - 2026-12-27 14:59:59 IST
+
+- **Progression**: `e9bedc0` --> `0619666` --> `9829cee`
+- **Old Commit Hash**: `e9bedc0`
+- **New Commit Hash**: `9829cee`
+- **Timestamp (IST)**: `2026-12-27 14:59:59 IST`
+- **Commit Message**: `Results screen`
+
+### Progression Summary
+Updated `document_processing_service.dart` to extract important information, deadlines, and required actions from document text.
+Redesigned `results_view.dart` to display structured cards with Summary, Important Information, Deadlines, and Required Actions sections.
+Preserved category chips, partial OCR warnings, and error states for failed extractions.
+Verified with `flutter analyze` (0 errors) and `flutter test` (12/12 passed) before committing.
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-27` session, so the Results screen updates and commit ran without an active keylogger session.
+Both staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [e9bedc0] - 2026-12-27 14:53:19 IST
 
 - **Progression**: `38203ef` --> `d153ef1` --> `e9bedc0`
