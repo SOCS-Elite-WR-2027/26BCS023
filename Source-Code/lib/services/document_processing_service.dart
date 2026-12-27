@@ -13,6 +13,9 @@ class ProcessedDocumentResult {
     this.confidence = 0.0,
     this.extractedText = '',
     this.summary = '',
+    this.importantInfo = const [],
+    this.deadlines = const [],
+    this.requiredActions = const [],
     this.isPartial = false,
     this.warningMessage,
     this.errorMessage,
@@ -25,6 +28,9 @@ class ProcessedDocumentResult {
     required double confidence,
     required String extractedText,
     required String summary,
+    List<String> importantInfo = const [],
+    List<String> deadlines = const [],
+    List<String> requiredActions = const [],
     bool isPartial = false,
     String? warningMessage,
   }) : this._(
@@ -35,6 +41,9 @@ class ProcessedDocumentResult {
           confidence: confidence,
           extractedText: extractedText,
           summary: summary,
+          importantInfo: importantInfo,
+          deadlines: deadlines,
+          requiredActions: requiredActions,
           isPartial: isPartial,
           warningMessage: warningMessage,
         );
@@ -57,6 +66,9 @@ class ProcessedDocumentResult {
   final double confidence;
   final String extractedText;
   final String summary;
+  final List<String> importantInfo;
+  final List<String> deadlines;
+  final List<String> requiredActions;
   final bool isPartial;
   final String? warningMessage;
   final String? errorMessage;
@@ -117,6 +129,9 @@ class DocumentProcessingService {
     );
 
     final summary = _buildSummary(extractedText);
+    final importantInfo = _extractImportantInfo(extractedText);
+    final deadlines = _extractDeadlines(extractedText);
+    final requiredActions = _extractActions(extractedText);
 
     return ProcessedDocumentResult.success(
       fileName: fileName,
@@ -125,9 +140,41 @@ class DocumentProcessingService {
       confidence: classification.confidence,
       extractedText: extractedText,
       summary: summary,
+      importantInfo: importantInfo,
+      deadlines: deadlines,
+      requiredActions: requiredActions,
       isPartial: isPartial,
       warningMessage: warningMessage,
     );
+  }
+
+  static List<String> _extractImportantInfo(String text) {
+    final sentences = text
+        .split(RegExp(r'(?<=[.!?])\s+'))
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+    return sentences.take(3).toList();
+  }
+
+  static List<String> _extractDeadlines(String text) {
+    final matches = RegExp(
+      r'[^.!?]*\b(due|deadline|by|before|within|expires?|renewal)\b[^.!?]*[.!?]?',
+      caseSensitive: false,
+    ).allMatches(text);
+    final list = matches.map((m) => m.group(0)!.trim()).take(3).toList();
+    return list.isEmpty ? const ['No explicit deadlines detected.'] : list;
+  }
+
+  static List<String> _extractActions(String text) {
+    final matches = RegExp(
+      r'[^.!?]*\b(must|should|required|submit|sign|pay|verify|complete|review)\b[^.!?]*[.!?]?',
+      caseSensitive: false,
+    ).allMatches(text);
+    final list = matches.map((m) => m.group(0)!.trim()).take(3).toList();
+    return list.isEmpty
+        ? const ['Review the summary and save for offline reference.']
+        : list;
   }
 
   static String _buildSummary(String text) {
