@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [38203ef] - 2026-12-27 14:47:59 IST
+
+- **Progression**: `c668d6f` --> `ae17597` --> `38203ef`
+- **Old Commit Hash**: `c668d6f`
+- **New Commit Hash**: `38203ef`
+- **Timestamp (IST)**: `2026-12-27 14:47:59 IST`
+- **Commit Message**: `Document classification`
+
+### Progression Summary
+Created `document_classifier_service.dart` to automatically classify documents into Bank, Government, Legal, Education, and General.
+Implemented keyword-based scoring across document title and content, returning the winning category, confidence, and matched keywords.
+Added `General` as the default fallback when no domain-specific keywords match.
+Added unit tests in `test/document_classifier_test.dart` covering all 5 categories (`flutter analyze` 0 errors, `flutter test` 12/12 passed).
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-27` session, so the document classification feature and commit ran without an active keylogger session.
+Both staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [c668d6f] - 2026-12-27 14:41:49 IST
 
 - **Progression**: `eb0bc57` --> `4260baf` --> `c668d6f`
