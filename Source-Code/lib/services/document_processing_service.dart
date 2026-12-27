@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'ai_simplifier_service.dart';
 import 'document_classifier_service.dart';
 import 'ocr_text_extractor_service.dart';
 import 'pdf_text_extractor_service.dart';
@@ -128,7 +129,10 @@ class DocumentProcessingService {
       content: extractedText,
     );
 
-    final summary = _buildSummary(extractedText);
+    final simplified = await AiSimplifierService.simplify(extractedText);
+    final summary = simplified.simplifiedText.isNotEmpty
+        ? simplified.simplifiedText
+        : _buildSummary(extractedText);
     final importantInfo = _extractImportantInfo(extractedText);
     final deadlines = _extractDeadlines(extractedText);
     final requiredActions = _extractActions(extractedText);
