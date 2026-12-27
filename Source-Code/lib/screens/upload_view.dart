@@ -9,6 +9,7 @@ import '../core/theme/app_colors.dart';
 import '../models/uploaded_document.dart';
 import '../widgets/app_card.dart';
 import '../widgets/primary_button.dart';
+import 'scan_document_screen.dart';
 
 class UploadView extends StatefulWidget {
   const UploadView({
@@ -66,6 +67,20 @@ class _UploadViewState extends State<UploadView> {
         _validationError = 'Unable to pick file: $e';
       });
     }
+  }
+
+  Future<void> _openCameraScanner() async {
+    setState(() => _validationError = null);
+    final scanned = await Navigator.of(context).push<ScannedDocumentResult>(
+      MaterialPageRoute(builder: (_) => const ScanDocumentScreen()),
+    );
+    if (scanned == null || !mounted) return;
+    _processPickedFile(
+      name: scanned.name,
+      sizeBytes: scanned.sizeBytes,
+      extension: 'jpg',
+      bytes: scanned.bytes,
+    );
   }
 
   void _processPickedFile({
@@ -212,10 +227,12 @@ class _UploadViewState extends State<UploadView> {
                     ),
                   ),
                   const SizedBox(width: AppConstants.paddingSm),
-                  OutlinedButton.icon(
-                    onPressed: widget.onViewResults,
-                    icon: const Icon(Icons.auto_awesome_rounded),
-                    label: const Text('Results'),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _openCameraScanner,
+                      icon: const Icon(Icons.camera_alt_rounded),
+                      label: const Text('Scan Camera'),
+                    ),
                   ),
                 ],
               ),
