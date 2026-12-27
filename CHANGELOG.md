@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [49e4fb6] - 2026-12-27 14:29:45 IST
+
+- **Progression**: `31c5369` --> `1fafe19` --> `49e4fb6`
+- **Old Commit Hash**: `31c5369`
+- **New Commit Hash**: `49e4fb6`
+- **Timestamp (IST)**: `2026-12-27 14:29:45 IST`
+- **Commit Message**: `Camera Scanner`
+
+### Progression Summary
+Added `image_picker` and `image_cropper` to `pubspec.yaml` and configured `CAMERA` permission and `UCropActivity` in `AndroidManifest.xml`.
+Created `scan_document_screen.dart` with camera capture, image preview, retake, crop, and accept scan actions.
+Wired a Scan Camera button in `upload_view.dart` so accepted scans flow directly into the upload queue.
+Verified all changes with `flutter analyze` (0 errors) and `flutter test` (passed) before committing.
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-27` session, so the camera scanner feature and commit ran without an active keylogger session.
+All 5 staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [31c5369] - 2026-12-27 14:24:15 IST
 
 - **Progression**: `c3bc6b4` --> `f4d2834` --> `31c5369`
