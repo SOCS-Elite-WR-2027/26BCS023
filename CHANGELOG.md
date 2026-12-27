@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e9bedc0] - 2026-12-27 14:53:19 IST
+
+- **Progression**: `38203ef` --> `d153ef1` --> `e9bedc0`
+- **Old Commit Hash**: `38203ef`
+- **New Commit Hash**: `e9bedc0`
+- **Timestamp (IST)**: `2026-12-27 14:53:19 IST`
+- **Commit Message**: `Processing engine`
+
+### Progression Summary
+Created `document_processing_service.dart` to orchestrate PDF extraction, OCR, document classification, and summary generation.
+Created `processed_documents_store.dart` as a shared `ValueNotifier` store for processed document results.
+Updated `results_view.dart` to display classified summaries, partial OCR warnings, and extraction errors.
+Verified with `flutter analyze` (0 errors) and `flutter test` (12/12 passed) before committing.
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-27` session, so the processing engine and commit ran without an active keylogger session.
+All 3 staged files were verified with `flutter analyze` and `flutter test` prior to committing.
+
+---
+
 ## [38203ef] - 2026-12-27 14:47:59 IST
 
 - **Progression**: `c668d6f` --> `ae17597` --> `38203ef`
