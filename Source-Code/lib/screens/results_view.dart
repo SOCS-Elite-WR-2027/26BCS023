@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../core/theme/app_colors.dart';
 import '../services/document_processing_service.dart';
 import '../services/processed_documents_store.dart';
+import '../services/tts_player_service.dart';
 import '../widgets/app_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/primary_button.dart';
@@ -106,6 +107,8 @@ class _ResultCard extends StatelessWidget {
               title: 'Summary',
               items: [item.summary],
             ),
+            const SizedBox(height: 10),
+            _AudioControlsBar(textToRead: item.summary),
             const Divider(height: 20),
             _ResultSection(
               icon: Icons.info_outline_rounded,
@@ -234,6 +237,95 @@ class _ActionChecklistSectionState extends State<_ActionChecklistSection> {
             );
           }),
       ],
+    );
+  }
+}
+
+class _AudioControlsBar extends StatefulWidget {
+  const _AudioControlsBar({required this.textToRead});
+
+  final String textToRead;
+
+  @override
+  State<_AudioControlsBar> createState() => _AudioControlsBarState();
+}
+
+class _AudioControlsBarState extends State<_AudioControlsBar> {
+  late final TtsPlayerService _player;
+
+  @override
+  void initState() {
+    super.initState();
+    _player = TtsPlayerService();
+  }
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return ValueListenableBuilder<TtsPlaybackState>(
+      valueListenable: _player.state,
+      builder: (context, playbackState, _) {
+        final isPlaying = playbackState == TtsPlaybackState.playing;
+        final isPaused = playbackState == TtsPlaybackState.paused;
+        final isStopped = playbackState == TtsPlaybackState.stopped;
+
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.volume_up_rounded, size: 18, color: colors.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isPlaying
+                      ? 'Playing summary...'
+                      : isPaused
+                          ? 'Paused'
+                          : 'Listen to summary',
+                  style: theme.textTheme.labelMedium,
+                ),
+              ),
+              if (isStopped)
+                IconButton(
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  tooltip: 'Play',
+                  onPressed: () => _player.play(widget.textToRead),
+                )
+              else ...[
+                if (isPlaying)
+                  IconButton(
+                    icon: const Icon(Icons.pause_rounded),
+                    tooltip: 'Pause',
+                    onPressed: _player.pause,
+                  )
+                else
+                  IconButton(
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    tooltip: 'Resume',
+                    onPressed: _player.resume,
+                  ),
+                IconButton(
+                  icon: const Icon(Icons.stop_rounded),
+                  tooltip: 'Stop',
+                  onPressed: _player.stop,
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }
