@@ -73,6 +73,19 @@ class ProcessedDocumentResult {
   final bool isPartial;
   final String? warningMessage;
   final String? errorMessage;
+
+  /// Simplified content assembled for text-to-speech playback.
+  String get audioText {
+    final parts = <String>[
+      if (summary.trim().isNotEmpty) summary.trim(),
+      if (importantInfo.isNotEmpty)
+        'Important information: ${importantInfo.join('. ')}',
+      if (deadlines.isNotEmpty) 'Deadlines: ${deadlines.join('. ')}',
+      if (requiredActions.isNotEmpty)
+        'Required actions: ${requiredActions.join('. ')}',
+    ];
+    return parts.join(' ');
+  }
 }
 
 class DocumentProcessingService {

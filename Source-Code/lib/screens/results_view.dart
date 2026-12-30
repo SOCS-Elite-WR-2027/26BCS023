@@ -9,13 +9,32 @@ import '../widgets/app_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/primary_button.dart';
 
-class ResultsView extends StatelessWidget {
+class ResultsView extends StatefulWidget {
   const ResultsView({
     super.key,
     this.onUploadTap,
+    this.player,
   });
 
   final VoidCallback? onUploadTap;
+  final TtsPlayerService? player;
+
+  @override
+  State<ResultsView> createState() => _ResultsViewState();
+}
+
+class _ResultsViewState extends State<ResultsView> {
+  late final TtsPlayerService _player =
+      widget.player ?? TtsPlayerService.shared;
+  // The shared player lives for the app's lifetime; only injected players
+  // (used in tests) are disposed with this widget.
+  late final bool _ownsPlayer = widget.player != null;
+
+  @override
+  void dispose() {
+    if (_ownsPlayer) _player.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +50,7 @@ class ResultsView extends StatelessWidget {
             action: PrimaryButton(
               label: 'Simplify a Document',
               icon: Icons.auto_awesome_rounded,
-              onPressed: onUploadTap,
+              onPressed: widget.onUploadTap,
             ),
           );
         }
@@ -41,7 +60,11 @@ class ResultsView extends StatelessWidget {
           itemCount: items.length,
           separatorBuilder: (_, __) =>
               const SizedBox(height: AppConstants.paddingMd),
-          itemBuilder: (context, index) => _ResultCard(item: items[index]),
+          itemBuilder: (context, index) => _ResultCard(
+            item: items[index],
+            player: _player,
+            documentKey: '${items[index].fileName}|${items[index].createdAt}',
+          ),
         );
       },
     );
@@ -49,9 +72,15 @@ class ResultsView extends StatelessWidget {
 }
 
 class _ResultCard extends StatelessWidget {
-  const _ResultCard({required this.item});
+  const _ResultCard({
+    required this.item,
+    required this.player,
+    required this.documentKey,
+  });
 
   final ProcessedDocumentResult item;
+  final TtsPlayerService player;
+  final String documentKey;
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +137,11 @@ class _ResultCard extends StatelessWidget {
               items: [item.summary],
             ),
             const SizedBox(height: 10),
-            _AudioControlsBar(textToRead: item.summary),
+            _AudioControlsBar(
+              textToRead: item.audioText,
+              documentKey: documentKey,
+              player: player,
+            ),
             const Divider(height: 20),
             _ResultSection(
               icon: Icons.info_outline_rounded,
@@ -241,89 +274,84 @@ class _ActionChecklistSectionState extends State<_ActionChecklistSection> {
   }
 }
 
-class _AudioControlsBar extends StatefulWidget {
-  const _AudioControlsBar({required this.textToRead});
+class _AudioControlsBar extends StatelessWidget {
+  const _AudioControlsBar({
+    required this.textToRead,
+    required this.documentKey,
+    required this.player,
+  });
 
   final String textToRead;
-
-  @override
-  State<_AudioControlsBar> createState() => _AudioControlsBarState();
-}
-
-class _AudioControlsBarState extends State<_AudioControlsBar> {
-  late final TtsPlayerService _player;
-
-  @override
-  void initState() {
-    super.initState();
-    _player = TtsPlayerService();
-  }
-
-  @override
-  void dispose() {
-    _player.dispose();
-    super.dispose();
-  }
+  final String documentKey;
+  final TtsPlayerService player;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return ValueListenableBuilder<TtsPlaybackState>(
-      valueListenable: _player.state,
-      builder: (context, playbackState, _) {
-        final isPlaying = playbackState == TtsPlaybackState.playing;
-        final isPaused = playbackState == TtsPlaybackState.paused;
-        final isStopped = playbackState == TtsPlaybackState.stopped;
+    return ValueListenableBuilder<String?>(
+      valueListenable: player.activeDocumentKey,
+      builder: (context, activeKey, _) {
+        return ValueListenableBuilder<TtsPlaybackState>(
+          valueListenable: player.state,
+          builder: (context, playbackState, _) {
+            final isActive = activeKey == documentKey;
+            final isPlaying = isActive && playbackState == TtsPlaybackState.playing;
+            final isPaused = isActive && playbackState == TtsPlaybackState.paused;
 
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.volume_up_rounded, size: 18, color: colors.primary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  isPlaying
-                      ? 'Playing summary...'
-                      : isPaused
-                          ? 'Paused'
-                          : 'Listen to summary',
-                  style: theme.textTheme.labelMedium,
-                ),
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(12),
               ),
-              if (isStopped)
-                IconButton(
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  tooltip: 'Play',
-                  onPressed: () => _player.play(widget.textToRead),
-                )
-              else ...[
-                if (isPlaying)
-                  IconButton(
-                    icon: const Icon(Icons.pause_rounded),
-                    tooltip: 'Pause',
-                    onPressed: _player.pause,
-                  )
-                else
-                  IconButton(
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    tooltip: 'Resume',
-                    onPressed: _player.resume,
+              child: Row(
+                children: [
+                  Icon(Icons.volume_up_rounded, size: 18, color: colors.primary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      isPlaying
+                          ? 'Playing simplified document...'
+                          : isPaused
+                              ? 'Paused'
+                              : 'Listen to simplified document',
+                      style: theme.textTheme.labelMedium,
+                    ),
                   ),
-                IconButton(
-                  icon: const Icon(Icons.stop_rounded),
-                  tooltip: 'Stop',
-                  onPressed: _player.stop,
-                ),
-              ],
-            ],
-          ),
+                  if (!isActive || playbackState == TtsPlaybackState.stopped)
+                    IconButton(
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      tooltip: 'Play',
+                      onPressed: () => player.play(
+                        textToRead,
+                        documentKey: documentKey,
+                      ),
+                    )
+                  else ...[
+                    if (isPlaying)
+                      IconButton(
+                        icon: const Icon(Icons.pause_rounded),
+                        tooltip: 'Pause',
+                        onPressed: player.pause,
+                      )
+                    else
+                      IconButton(
+                        icon: const Icon(Icons.play_arrow_rounded),
+                        tooltip: 'Resume',
+                        onPressed: player.resume,
+                      ),
+                    IconButton(
+                      icon: const Icon(Icons.stop_rounded),
+                      tooltip: 'Stop',
+                      onPressed: player.stop,
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
         );
       },
     );
