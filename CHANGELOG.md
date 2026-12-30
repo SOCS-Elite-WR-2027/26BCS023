@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [756619d] - 2026-12-30 13:47:26 IST
+
+- **Progression**: `43da83f` --> `16e6da0` --> `756619d`
+- **Old Commit Hash**: `43da83f`
+- **New Commit Hash**: `756619d`
+- **Timestamp (IST)**: `2026-12-30 13:47:26 IST`
+- **Commit Message**: `Text-to-speech`
+
+### Progression Summary
+Upgraded `tts_player_service.dart` into a shared, chunk-based player with Play, Pause, Resume and Stop that continues from the current sentence instead of restarting.
+Added `audioText` to `ProcessedDocumentResult` so users can hear the full simplified document, and wired one active player across result cards in `results_view.dart`.
+Added `test/tts_player_test.dart` covering chunking, playback lifecycle, error handling, and the results screen controls (`flutter analyze` 0 errors, `flutter test` 22/22 passed).
+
+### Keylogger Report
+The newest keylogger file remains `setup/keylogger/Windows/logs/2026-12-24__14-34-26.log` (1,928 bytes, last updated `2026-12-24 14:57:35`).
+No keylogger file was generated for today's `2026-12-30` session, so the text-to-speech controls and commit ran without an active keylogger session.
+The latest log contains no references to audio, play, pause, resume, or stop, and all 4 staged files were verified with `flutter analyze` and `flutter test` before committing.
+
+---
+
 ## [71a6530] - 2026-12-27 15:07:23 IST
 
 - **Progression**: `f2c5b41` --> `8e6ff93` --> `71a6530`
